@@ -1,4 +1,4 @@
-import { useState } from 'react'
+
 import Appcard from './components/AppCard'
 
 function App() {
@@ -7,7 +7,7 @@ function App() {
   return (
     <>
      <Appcard></Appcard>    
-     <h1>Hello, World!</h1>
+    
     </>
   )
 }
