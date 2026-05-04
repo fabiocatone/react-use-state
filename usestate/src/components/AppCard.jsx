@@ -4,8 +4,8 @@ export default function AppCard() {
 
 
     const [isClicked, setIsClicked] = useState(null)
-    function clicked(id,title,description) {
-        setIsClicked(id);
+    function clicked(index) {
+        setIsClicked(index);
        
     }
 
@@ -14,16 +14,16 @@ export default function AppCard() {
 
     return (
         <div>
-            {languages.map((language) => (
+            {languages.map((language,index) => (
                 <div key={language.id}>
-                    <button onClick={() => clicked(language.id,language.title,language.description)} className={isClicked === language.id ? "active" : ""}>{language.title}</button>
-                    <p>{isClicked === language.id ? language.description : ""}</p>
+                    <button onClick={() => clicked(index)} className={isClicked === index ? "active" : ""}>{language.title}</button>
+                    <p>{isClicked === index ? language.description : ""}</p>
                 </div>
             ))}
 
             <section className="card">
-                <h1 className="titleCard"></h1>
-                <p className="descriptionCard"></p>
+                <h1 className="titleCard">{isClicked !== null ?  languages[isClicked].title : "" }</h1>
+                <p className="descriptionCard">{isClicked !== null ? languages[isClicked].description : ""}</p>
             </section>
         </div>
 
