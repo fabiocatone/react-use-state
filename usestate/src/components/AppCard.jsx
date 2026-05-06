@@ -22,8 +22,8 @@ export default function AppCard() {
             ))}
 
             <section className="card">
-                <h1 className="titleCard">{isClicked !== null ?  languages[isClicked].title : "" }</h1>
-                <p className="descriptionCard">{isClicked !== null ? languages[isClicked].description : ""}</p>
+                <h1 className="titleCard">{isClicked &&  languages[isClicked].title}</h1>
+                <p className="descriptionCard">{isClicked && languages[isClicked].description}</p>
             </section>
         </div>
 
